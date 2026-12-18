@@ -1,0 +1,31 @@
+﻿<Window x:Class="SajamKnjiga.GUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Sajam knjiga"
+        WindowStartupLocation="CenterScreen">
+    <!-- Raspored po uzoru na MainWindow iz MVCExample (Vezbe 7) -->
+    <DockPanel>
+        
+        <Menu DockPanel.Dock="Top">
+        </Menu>
+
+        
+        <StatusBar DockPanel.Dock="Bottom">
+        </StatusBar>
+
+        <TabControl>
+            
+            <TabItem Header="Posetioci">
+            </TabItem>
+
+            <TabItem Header="Autori">
+            </TabItem>
+
+            <TabItem Header="Knjige">
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

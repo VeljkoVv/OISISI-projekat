@@ -1,5 +1,6 @@
 ﻿using SajamKnjiga.Model;
 using SajamKnjiga.Storage;
+using SajamKnjiga.Observer;
 
 namespace SajamKnjiga.DAO
 {
@@ -9,10 +10,13 @@ namespace SajamKnjiga.DAO
         private readonly List<Autor> _autori;
         private readonly FileStorage<Autor> _storage;
 
+        public Subject AutorSubject;
+
         public AutorDAO()
         {
             _storage = new FileStorage<Autor>("autori.csv");
             _autori = _storage.Load();
+            AutorSubject = new Subject();
         }
 
         private int GenerateId()
@@ -39,6 +43,7 @@ namespace SajamKnjiga.DAO
             autor.Id = GenerateId();
             _autori.Add(autor);
             _storage.Save(_autori);
+            AutorSubject.NotifyObservers();
             return autor;
         }
 
@@ -60,6 +65,7 @@ namespace SajamKnjiga.DAO
             stari.GodineIskustva = autor.GodineIskustva;
 
             _storage.Save(_autori);
+            AutorSubject.NotifyObservers();
             return stari;
         }
 
@@ -73,6 +79,7 @@ namespace SajamKnjiga.DAO
 
             _autori.Remove(autor);
             _storage.Save(_autori);
+            AutorSubject.NotifyObservers();
             return autor;
         }
     }
