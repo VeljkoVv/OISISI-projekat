@@ -1,5 +1,6 @@
 ﻿using SajamKnjiga.Model;
 using SajamKnjiga.Storage;
+using SajamKnjiga.Observer;
 
 namespace SajamKnjiga.DAO
 {
@@ -9,10 +10,13 @@ namespace SajamKnjiga.DAO
         private readonly List<Knjiga> _knjige;
         private readonly FileStorage<Knjiga> _storage;
 
+        public Subject KnjigaSubject;
+
         public KnjigaDAO()
         {
             _storage = new FileStorage<Knjiga>("knjige.csv");
             _knjige = _storage.Load();
+            KnjigaSubject = new Subject();
         }
 
         private int GenerateId()
@@ -39,6 +43,7 @@ namespace SajamKnjiga.DAO
             knjiga.Id = GenerateId();
             _knjige.Add(knjiga);
             _storage.Save(_knjige);
+            KnjigaSubject.NotifyObservers();
             return knjiga;
         }
 
@@ -59,6 +64,7 @@ namespace SajamKnjiga.DAO
             stara.IzdavacId = knjiga.IzdavacId;
 
             _storage.Save(_knjige);
+            KnjigaSubject.NotifyObservers();
             return stara;
         }
 
@@ -72,6 +78,7 @@ namespace SajamKnjiga.DAO
 
             _knjige.Remove(knjiga);
             _storage.Save(_knjige);
+            KnjigaSubject.NotifyObservers();
             return knjiga;
         }
     }
