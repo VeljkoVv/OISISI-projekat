@@ -22,9 +22,35 @@
             </TabItem>
 
             <TabItem Header="Autori">
+                <DataGrid AutoGenerateColumns="False"
+                          x:Name="AutoriDataGrid"
+                          ItemsSource="{Binding Autori, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding SelectedAutor, UpdateSourceTrigger=PropertyChanged}"
+                          SelectionMode="Single" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}"/>
+                        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}"/>
+                        <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}"/>
+                        <DataGridTextColumn Header="E-mail" Binding="{Binding Email}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
 
             <TabItem Header="Knjige">
+                <DataGrid AutoGenerateColumns="False"
+                          x:Name="KnjigeDataGrid"
+                          ItemsSource="{Binding Knjige, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding SelectedKnjiga, UpdateSourceTrigger=PropertyChanged}"
+                          SelectionMode="Single" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}"/>
+                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}"/>
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena}"/>
+                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}"/>
+                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
         </TabControl>
     </DockPanel>

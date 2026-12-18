@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Collections.ObjectModel;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -8,20 +9,55 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using SajamKnjiga.Controller;
+using SajamKnjiga.GUI.DTO;
+using SajamKnjiga.Model;
+using SajamKnjiga.Observer;
 
 namespace SajamKnjiga.GUI
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window, IObserver
     {
+        public ObservableCollection<AutorDTO> Autori { get; set; }
+        public AutorDTO? SelectedAutor { get; set; }
+        private AutorController autorController;
+
+        public ObservableCollection<KnjigaDTO> Knjige { get; set; }
+        public KnjigaDTO? SelectedKnjiga { get; set; }
+        private KnjigaController knjigaController;
+
         public MainWindow()
         {
             InitializeComponent();
 
             Width = SystemParameters.PrimaryScreenWidth * 3 / 4;
             Height = SystemParameters.PrimaryScreenHeight * 3 / 4;
+
+            DataContext = this;
+            Autori = new ObservableCollection<AutorDTO>();
+            autorController = new AutorController();
+            autorController.Subscribe(this);
+
+            Knjige = new ObservableCollection<KnjigaDTO>();
+            knjigaController = new KnjigaController();
+            knjigaController.Subscribe(this);
+
+            Update();
+        }
+
+        public void Update()
+        {
+            Autori.Clear();
+            foreach (Autor autor in autorController.GetAll())
+            {
+                Autori.Add(new AutorDTO(autor));
+            }
+
+            Knjige.Clear();
+            foreach (Knjiga knjiga in knjigaController.GetAll())
+            {
+                Knjige.Add(new KnjigaDTO(knjiga));
+            }
         }
     }
 }
