@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="SajamKnjiga.csproj" />
   <Project Path="../SajamKnjiga.Core/SajamKnjiga.Core.csproj" Id="9b257cf2-699b-4d75-bce9-a0622a868275" />
+  <Project Path="../SajamKnjiga.GUI/SajamKnjiga.GUI.csproj" Id="1b32cd4f-6e79-40a4-bd86-a1d2cfe31aec" />
 </Solution>
