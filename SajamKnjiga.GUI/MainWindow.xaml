@@ -12,7 +12,24 @@
         <Menu DockPanel.Dock="Top">
         </Menu>
 
-        
+        <!-- Po uzoru na ToolBar iz ObservableCollectionExample (Vezbe 6); ikonice i tooltip-ovi po specifikaciji 8.7 -->
+        <ToolBar DockPanel.Dock="Top">
+            <Button ToolTip="Dodaj novi entitet">
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" FontSize="16"/>
+            </Button>
+            <Button ToolTip="Izmeni označeni entitet">
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" FontSize="16"/>
+            </Button>
+            <Button ToolTip="Obriši označeni entitet">
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="16"/>
+            </Button>
+            <Separator/>
+            <TextBox Width="200" ToolTip="Unesite kriterijum pretrage"/>
+            <Button ToolTip="Pretraži">
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" FontSize="16"/>
+            </Button>
+        </ToolBar>
+
         <StatusBar DockPanel.Dock="Bottom">
         </StatusBar>
 
