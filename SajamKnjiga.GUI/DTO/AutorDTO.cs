@@ -288,6 +288,14 @@ namespace SajamKnjiga.GUI.DTO
             godineIskustva = autor.GodineIskustva;
         }
 
+        public AutorDTO(Autor autor, Adresa? adresaAutora) : this(autor)
+        {
+            if (adresaAutora != null)
+            {
+                adresa = $"{adresaAutora.Ulica} {adresaAutora.Broj}, {adresaAutora.Grad}, {adresaAutora.Drzava}";
+            }
+        }
+
         protected virtual void OnPropertyChanged(string name)
         {
             if (PropertyChanged != null)

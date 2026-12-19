@@ -28,7 +28,7 @@ namespace SajamKnjiga.DAO
             return _autori.Max(a => a.Id) + 1;
         }
 
-        private Autor? GetById(int id)
+        public Autor? GetById(int id)
         {
             return _autori.Find(a => a.Id == id);
         }

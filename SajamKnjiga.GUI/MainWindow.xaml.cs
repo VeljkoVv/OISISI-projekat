@@ -70,5 +70,28 @@ namespace SajamKnjiga.GUI
                 addAutor.ShowDialog();
             }
         }
+
+        private void Edit_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainTabControl.SelectedItem == AutoriTab)
+            {
+                if (SelectedAutor == null)
+                {
+                    MessageBox.Show("Izaberite autora za izmenu.");
+                    return;
+                }
+
+                Autor? autor = autorController.GetById(SelectedAutor.Id);
+                if (autor == null)
+                {
+                    return;
+                }
+                Adresa? adresa = autorController.GetAdresa(autor.AdresaId);
+
+                EditAutor editAutor = new EditAutor(autorController, new AutorDTO(autor, adresa));
+                editAutor.Owner = this;
+                editAutor.ShowDialog();
+            }
+        }
     }
 }

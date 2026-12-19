@@ -21,11 +21,32 @@ namespace SajamKnjiga.Controller
             return _autorDao.GetAll();
         }
 
+        public Autor? GetById(int id)
+        {
+            return _autorDao.GetById(id);
+        }
+
+        public Adresa? GetAdresa(int adresaId)
+        {
+            return _adresaDao.GetById(adresaId);
+        }
+
         public void Add(Autor autor, Adresa adresa)
         {
             _adresaDao.Add(adresa);
             autor.AdresaId = adresa.Id;
             _autorDao.Add(autor);
+        }
+
+        public void Update(Autor autor, Adresa adresa)
+        {
+            adresa.Id = autor.AdresaId;
+            if (_adresaDao.Update(adresa) == null)
+            {
+                _adresaDao.Add(adresa);
+                autor.AdresaId = adresa.Id;
+            }
+            _autorDao.Update(autor);
         }
 
         public void Delete(int autorId)
