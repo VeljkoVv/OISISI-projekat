@@ -14,7 +14,7 @@
 
         <!-- Po uzoru na ToolBar iz ObservableCollectionExample (Vezbe 6); ikonice i tooltip-ovi po specifikaciji 8.7 -->
         <ToolBar DockPanel.Dock="Top">
-            <Button ToolTip="Dodaj novi entitet">
+            <Button ToolTip="Dodaj novi entitet" Click="Add_Click">
                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" FontSize="16"/>
             </Button>
             <Button ToolTip="Izmeni označeni entitet">
@@ -33,12 +33,12 @@
         <StatusBar DockPanel.Dock="Bottom">
         </StatusBar>
 
-        <TabControl>
+        <TabControl x:Name="MainTabControl">
             
             <TabItem Header="Posetioci">
             </TabItem>
 
-            <TabItem Header="Autori">
+            <TabItem Header="Autori" x:Name="AutoriTab">
                 <DataGrid AutoGenerateColumns="False"
                           x:Name="AutoriDataGrid"
                           ItemsSource="{Binding Autori, UpdateSourceTrigger=PropertyChanged}"

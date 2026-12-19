@@ -1,10 +1,11 @@
 ﻿using System.ComponentModel;
+using System.Text.RegularExpressions;
 using SajamKnjiga.Model;
 
 namespace SajamKnjiga.GUI.DTO
 {
     // Preuzeto iz MVCExample (Vezbe 7)
-    public class AutorDTO : INotifyPropertyChanged
+   public class AutorDTO : INotifyPropertyChanged, IDataErrorInfo
     {
         public int Id { get; set; }
 
@@ -42,8 +43,8 @@ namespace SajamKnjiga.GUI.DTO
             }
         }
 
-        private DateTime datumRodjenja;
-        public DateTime DatumRodjenja
+        private DateTime? datumRodjenja;
+        public DateTime? DatumRodjenja
         {
             get
             {
@@ -72,6 +73,24 @@ namespace SajamKnjiga.GUI.DTO
                 {
                     adresaId = value;
                     OnPropertyChanged("AdresaId");
+                }
+            }
+        }
+
+        // Adresa se unosi kao jedan tekst u obliku: "Ulica Broj, Grad, Drzava"
+        private string adresa = "";
+        public string Adresa
+        {
+            get
+            {
+                return adresa;
+            }
+            set
+            {
+                if (value != adresa)
+                {
+                    adresa = value;
+                    OnPropertyChanged("Adresa");
                 }
             }
         }
@@ -144,9 +163,110 @@ namespace SajamKnjiga.GUI.DTO
             }
         }
 
+        public string Error => string.Empty;
+
+        private Regex _EmailRegex = new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
+
+        public string this[string columnName]
+        {
+            get
+            {
+                if (columnName == "Ime")
+                {
+                    if (string.IsNullOrWhiteSpace(Ime))
+                        return "Ime je obavezno.";
+                }
+                else if (columnName == "Prezime")
+                {
+                    if (string.IsNullOrWhiteSpace(Prezime))
+                        return "Prezime je obavezno.";
+                }
+                else if (columnName == "DatumRodjenja")
+                {
+                    if (DatumRodjenja == null)
+                        return "Datum rodjenja je obavezan.";
+                    if (DatumRodjenja >= DateTime.Today)
+                        return "Datum rodjenja mora biti u proslosti.";
+                }
+                else if (columnName == "Adresa")
+                {
+                    if (string.IsNullOrWhiteSpace(Adresa))
+                        return "Adresa je obavezna.";
+                    if (!IsAdresaValid())
+                        return "Format: Ulica Broj, Grad, Drzava";
+                }
+                else if (columnName == "Telefon")
+                {
+                    if (string.IsNullOrWhiteSpace(Telefon))
+                        return "Telefon je obavezan.";
+                }
+                else if (columnName == "Email")
+                {
+                    if (string.IsNullOrWhiteSpace(Email))
+                        return "E-mail je obavezan.";
+                    if (!_EmailRegex.IsMatch(Email))
+                        return "E-mail nije u ispravnom formatu.";
+                }
+                else if (columnName == "BrojLicneKarte")
+                {
+                    if (string.IsNullOrWhiteSpace(BrojLicneKarte))
+                        return "Broj licne karte je obavezan.";
+                }
+                else if (columnName == "GodineIskustva")
+                {
+                    if (GodineIskustva < 0)
+                        return "Godine iskustva ne mogu biti negativne.";
+                }
+                return string.Empty;
+            }
+        }
+
+        private readonly string[] _validatedProperties =
+        {
+            "Ime", "Prezime", "DatumRodjenja", "Adresa", "Telefon", "Email", "BrojLicneKarte", "GodineIskustva"
+        };
+
+        public bool IsValid
+        {
+            get
+            {
+                foreach (var property in _validatedProperties)
+                {
+                    if (!string.IsNullOrEmpty(this[property]))
+                        return false;
+                }
+
+                return true;
+            }
+        }
+
+        // Adresa je ispravna ako ima tri dela odvojena zarezom
+        private bool IsAdresaValid()
+        {
+            string[] delovi = Adresa.Split(',');
+            if (delovi.Length != 3)
+                return false;
+            foreach (string deo in delovi)
+            {
+                if (string.IsNullOrWhiteSpace(deo))
+                    return false;
+            }
+            return delovi[0].Trim().LastIndexOf(' ') > 0;
+        }
+
         public Autor ToAutor()
         {
-            return new Autor(ime, prezime, datumRodjenja, adresaId, telefon, email, brojLicneKarte, godineIskustva);
+            return new Autor(ime, prezime, datumRodjenja ?? DateTime.MinValue, adresaId, telefon, email, brojLicneKarte, godineIskustva);
+        }
+
+        public Adresa ToAdresa()
+        {
+            string[] delovi = adresa.Split(',');
+            string ulicaIBroj = delovi[0].Trim();
+            int poslednjiRazmak = ulicaIBroj.LastIndexOf(' ');
+            string ulica = ulicaIBroj.Substring(0, poslednjiRazmak);
+            string broj = ulicaIBroj.Substring(poslednjiRazmak + 1);
+            return new Adresa(ulica, broj, delovi[1].Trim(), delovi[2].Trim());
         }
 
         public AutorDTO()
@@ -173,6 +293,10 @@ namespace SajamKnjiga.GUI.DTO
             if (PropertyChanged != null)
             {
                 PropertyChanged(this, new PropertyChangedEventArgs(name));
+                if (name != "IsValid")
+                {
+                    PropertyChanged(this, new PropertyChangedEventArgs("IsValid"));
+                }
             }
         }
     }
