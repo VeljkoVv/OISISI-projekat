@@ -13,6 +13,7 @@ using SajamKnjiga.Controller;
 using SajamKnjiga.GUI.DTO;
 using SajamKnjiga.Model;
 using SajamKnjiga.Observer;
+using SajamKnjiga.GUI.View;
 
 namespace SajamKnjiga.GUI
 {
@@ -57,6 +58,16 @@ namespace SajamKnjiga.GUI
             foreach (Knjiga knjiga in knjigaController.GetAll())
             {
                 Knjige.Add(new KnjigaDTO(knjiga));
+            }
+        }
+
+        private void Add_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainTabControl.SelectedItem == AutoriTab)
+            {
+                AddAutor addAutor = new AddAutor(autorController);
+                addAutor.Owner = this;
+                addAutor.ShowDialog();
             }
         }
     }

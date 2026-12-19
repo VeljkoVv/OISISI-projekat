@@ -8,10 +8,12 @@ namespace SajamKnjiga.Controller
     public class AutorController
     {
         private readonly AutorDAO _autorDao;
+        private readonly AdresaDAO _adresaDao;
 
         public AutorController()
         {
             _autorDao = new AutorDAO();
+            _adresaDao = new AdresaDAO();
         }
 
         public List<Autor> GetAll()
@@ -19,8 +21,10 @@ namespace SajamKnjiga.Controller
             return _autorDao.GetAll();
         }
 
-        public void Add(Autor autor)
+        public void Add(Autor autor, Adresa adresa)
         {
+            _adresaDao.Add(adresa);
+            autor.AdresaId = adresa.Id;
             _autorDao.Add(autor);
         }
 
