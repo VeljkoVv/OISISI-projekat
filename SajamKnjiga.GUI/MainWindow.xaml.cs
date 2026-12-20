@@ -93,5 +93,57 @@ namespace SajamKnjiga.GUI
                 editAutor.ShowDialog();
             }
         }
+
+        // Po uzoru na MVCExample (Vezbe 7)
+        private void Delete_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainTabControl.SelectedItem == AutoriTab)
+            {
+                if (SelectedAutor == null)
+                {
+                    MessageBox.Show("Izaberite autora za brisanje.");
+                    return;
+                }
+
+                Izdavac? izdavac = autorController.GetIzdavacJeSef(SelectedAutor.Id);
+                if (izdavac != null)
+                {
+                    MessageBox.Show($"Autor je šef izdavača \"{izdavac.Naziv}\" i ne može biti obrisan.",
+                        "Brisanje autora", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                MessageBoxResult result = MessageBox.Show(
+                    $"Da li ste sigurni da želite da obrišete autora {SelectedAutor.Ime} {SelectedAutor.Prezime}?",
+                    "Brisanje autora", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                if (result == MessageBoxResult.Yes)
+                {
+                    autorController.Delete(SelectedAutor.Id);
+                }
+            }
+            else if (MainTabControl.SelectedItem == KnjigeTab)
+            {
+                if (SelectedKnjiga == null)
+                {
+                    MessageBox.Show("Izaberite knjigu za brisanje.");
+                    return;
+                }
+
+                if (knjigaController.HasKupovine(SelectedKnjiga.Id))
+                {
+                    MessageBox.Show($"Knjiga \"{SelectedKnjiga.Naziv}\" ima kupovine i ne može biti obrisana.",
+                        "Brisanje knjige", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                MessageBoxResult result = MessageBox.Show(
+                    $"Da li ste sigurni da želite da obrišete knjigu \"{SelectedKnjiga.Naziv}\"?",
+                    "Brisanje knjige", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                if (result == MessageBoxResult.Yes)
+                {
+                    knjigaController.Delete(SelectedKnjiga.Id);
+                }
+            }
+        }
     }
 }

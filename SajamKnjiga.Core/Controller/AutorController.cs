@@ -51,7 +51,19 @@ namespace SajamKnjiga.Controller
 
         public void Delete(int autorId)
         {
+            Autor? autor = _autorDao.GetById(autorId);
+            if (autor == null)
+            {
+                return;
+            }
             _autorDao.Remove(autorId);
+            _adresaDao.Remove(autor.AdresaId);
+        }
+
+        // Autor ne sme biti obrisan ako je sef nekog izdavaca
+        public Izdavac? GetIzdavacJeSef(int autorId)
+        {
+            return new IzdavacDAO().GetAll().Find(i => i.SefId == autorId);
         }
 
         public void Subscribe(IObserver observer)

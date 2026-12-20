@@ -20,7 +20,7 @@
             <Button ToolTip="Izmeni označeni entitet" Click="Edit_Click">
                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" FontSize="16"/>
             </Button>
-            <Button ToolTip="Obriši označeni entitet">
+            <Button ToolTip="Obriši označeni entitet" Click="Delete_Click">
                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="16"/>
             </Button>
             <Separator/>
@@ -54,7 +54,7 @@
                 </DataGrid>
             </TabItem>
 
-            <TabItem Header="Knjige">
+            <TabItem Header="Knjige" x:Name="KnjigeTab">
                 <DataGrid AutoGenerateColumns="False"
                           x:Name="KnjigeDataGrid"
                           ItemsSource="{Binding Knjige, UpdateSourceTrigger=PropertyChanged}"
