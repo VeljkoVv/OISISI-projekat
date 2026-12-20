@@ -121,6 +121,29 @@ namespace SajamKnjiga.GUI
                     autorController.Delete(SelectedAutor.Id);
                 }
             }
+            else if (MainTabControl.SelectedItem == KnjigeTab)
+            {
+                if (SelectedKnjiga == null)
+                {
+                    MessageBox.Show("Izaberite knjigu za brisanje.");
+                    return;
+                }
+
+                if (knjigaController.HasKupovine(SelectedKnjiga.Id))
+                {
+                    MessageBox.Show($"Knjiga \"{SelectedKnjiga.Naziv}\" ima kupovine i ne može biti obrisana.",
+                        "Brisanje knjige", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                MessageBoxResult result = MessageBox.Show(
+                    $"Da li ste sigurni da želite da obrišete knjigu \"{SelectedKnjiga.Naziv}\"?",
+                    "Brisanje knjige", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                if (result == MessageBoxResult.Yes)
+                {
+                    knjigaController.Delete(SelectedKnjiga.Id);
+                }
+            }
         }
     }
 }

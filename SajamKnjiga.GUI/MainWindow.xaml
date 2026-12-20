@@ -54,7 +54,7 @@
                 </DataGrid>
             </TabItem>
 
-            <TabItem Header="Knjige">
+            <TabItem Header="Knjige" x:Name="KnjigeTab">
                 <DataGrid AutoGenerateColumns="False"
                           x:Name="KnjigeDataGrid"
                           ItemsSource="{Binding Knjige, UpdateSourceTrigger=PropertyChanged}"

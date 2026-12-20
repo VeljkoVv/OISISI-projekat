@@ -29,6 +29,12 @@ namespace SajamKnjiga.Controller
             _knjigaDao.Remove(knjigaId);
         }
 
+        // Knjiga ne sme biti obrisana ako postoji njena kupovina
+        public bool HasKupovine(int knjigaId)
+        {
+            return new KupovinaDAO().GetAll().Exists(k => k.KnjigaId == knjigaId);
+        }
+
         public void Subscribe(IObserver observer)
         {
             _knjigaDao.KnjigaSubject.Subscribe(observer);
