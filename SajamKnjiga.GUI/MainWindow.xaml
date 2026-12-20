@@ -20,7 +20,7 @@
             <Button ToolTip="Izmeni označeni entitet" Click="Edit_Click">
                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" FontSize="16"/>
             </Button>
-            <Button ToolTip="Obriši označeni entitet">
+            <Button ToolTip="Obriši označeni entitet" Click="Delete_Click">
                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="16"/>
             </Button>
             <Separator/>
