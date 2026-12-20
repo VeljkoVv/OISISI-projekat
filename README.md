@@ -9,6 +9,11 @@
 - Adresa: model, serijalizacija, DAO, konzolni meni (dodavanje, izmena, brisanje, prikaz)
 - Veza Autor–Knjiga (`AutorKnjiga`)
 - Glavni meni (`MainConsoleView`)
+- Observer (`IObserver`, `Subject`) i kontroleri za Autora i Knjigu
+- WPF projekat i glavni prozor (`MainWindow`)
+- Toolbar
+- Autor: DTO, prikaz u tabeli, dodavanje, izmena, brisanje
+- Knjiga: DTO, prikaz u tabeli, brisanje
 
 ### Pavle Ristić
 - Posetilac: model, serijalizacija, DAO, konzolni meni (dodavanje, izmena, brisanje, prikaz)
