@@ -9,7 +9,70 @@
     <!-- Raspored po uzoru na MainWindow iz MVCExample (Vezbe 7) -->
     <DockPanel>
         
+        <!-- Po uzoru na Menu iz MVCExample (Vezbe 7) i LocalizationExample (Vezbe 8); stavke po specifikaciji 8.6.
+             New, Edit i Delete koriste iste handlere kao dugmad Toolbar-a, pa rade nad aktivnim tabom -->
         <Menu DockPanel.Dock="Top">
+            <MenuItem Header="File">
+                <MenuItem Header="New" Click="Add_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" FontSize="14"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="Save" Click="Save_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74E;" FontSize="14"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="Open">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE838;" FontSize="14"/>
+                    </MenuItem.Icon>
+                    <MenuItem Header="Posetioci" Click="OpenPosetioci_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE716;" FontSize="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Knjige" Click="OpenKnjige_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8F1;" FontSize="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Autori" Click="OpenAutori_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE77B;" FontSize="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Izdavači" Click="OpenIzdavaci_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE825;" FontSize="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+                <MenuItem Header="Close" Click="Close_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8BB;" FontSize="14"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="Edit">
+                <MenuItem Header="Edit" Click="Edit_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" FontSize="14"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="Delete" Click="Delete_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="14"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="Help">
+                <MenuItem Header="About" Click="About_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;" FontSize="14"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
         </Menu>
 
         <!-- Po uzoru na ToolBar iz ObservableCollectionExample (Vezbe 6); ikonice i tooltip-ovi po specifikaciji 8.7 -->
@@ -30,12 +93,40 @@
             </Button>
         </ToolBar>
 
+        <!-- Status bar po specifikaciji 8.8: naziv aplikacije, naziv otvorenog taba, datum i vreme -->
         <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem DockPanel.Dock="Right">
+                <TextBlock x:Name="VremeTextBlock"/>
+            </StatusBarItem>
+            <Separator DockPanel.Dock="Right"/>
+            <StatusBarItem DockPanel.Dock="Right">
+                <TextBlock x:Name="DatumTextBlock"/>
+            </StatusBarItem>
+            <StatusBarItem>
+                <TextBlock Text="Sajam knjiga"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="AktivniTabTextBlock"/>
+            </StatusBarItem>
         </StatusBar>
 
-        <TabControl x:Name="MainTabControl">
+        <TabControl x:Name="MainTabControl" SelectionChanged="MainTabControl_SelectionChanged">
             
-            <TabItem Header="Posetioci">
+            <TabItem Header="Posetioci" x:Name="PosetiociTab">
+                <DataGrid AutoGenerateColumns="False"
+                          x:Name="PosetiociDataGrid"
+                          ItemsSource="{Binding Posetioci, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding SelectedPosetilac, UpdateSourceTrigger=PropertyChanged}"
+                          SelectionMode="Single" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Broj članske karte" Binding="{Binding BrojClanskeKarte}"/>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}"/>
+                        <DataGridTextColumn Header="Adresa" Binding="{Binding Adresa}"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
 
             <TabItem Header="Autori" x:Name="AutoriTab">

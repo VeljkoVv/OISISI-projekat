@@ -1,5 +1,6 @@
 ﻿using SajamKnjiga.Model;
 using SajamKnjiga.Storage;
+using SajamKnjiga.Observer;
 
 namespace SajamKnjiga.DAO
 {
@@ -8,10 +9,14 @@ namespace SajamKnjiga.DAO
         private readonly List<Posetilac> _posetioci;
         private readonly FileStorage<Posetilac> _storage;
 
+        // Po uzoru na KnjigaDAO i AutorDAO (MVCExample, Vezbe 7)
+        public Subject PosetilacSubject;
+
         public PosetilacDAO()
         {
             _storage = new FileStorage<Posetilac>("posetioci.csv");
             _posetioci = _storage.Load();
+            PosetilacSubject = new Subject();
         }
 
         private int GenerateId()
@@ -38,6 +43,7 @@ namespace SajamKnjiga.DAO
             posetilac.Id = GenerateId();
             _posetioci.Add(posetilac);
             _storage.Save(_posetioci);
+            PosetilacSubject.NotifyObservers();
             return posetilac;
         }
 
@@ -61,6 +67,7 @@ namespace SajamKnjiga.DAO
             stari.Status = posetilac.Status;
 
             _storage.Save(_posetioci);
+            PosetilacSubject.NotifyObservers();
             return stari;
         }
 
@@ -76,6 +83,7 @@ namespace SajamKnjiga.DAO
             posetilac.ProsecnaOcena = prosecnaOcena;
 
             _storage.Save(_posetioci);
+            PosetilacSubject.NotifyObservers();
             return posetilac;
         }
 
@@ -89,6 +97,7 @@ namespace SajamKnjiga.DAO
 
             _posetioci.Remove(posetilac);
             _storage.Save(_posetioci);
+            PosetilacSubject.NotifyObservers();
             return posetilac;
         }
     }

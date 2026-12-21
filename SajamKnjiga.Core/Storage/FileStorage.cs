@@ -5,14 +5,31 @@ namespace SajamKnjiga.Storage
 {
     public class FileStorage<T> where T : ISerializable, new()
     {
-        private const string DataFolder = "Data";
+        private static readonly string DataFolder = FindDataFolder();
 
         private readonly string _filePath;
         private readonly Serializer<T> _serializer = new Serializer<T>();
 
         public FileStorage(string fileName)
         {
-            _filePath = DataFolder + Path.DirectorySeparatorChar + fileName;
+            _filePath = Path.Combine(DataFolder, fileName);
+        }
+
+        private static string FindDataFolder()
+        {
+            DirectoryInfo? directory = new DirectoryInfo(AppContext.BaseDirectory);
+
+            while (directory != null)
+            {
+                if (Directory.Exists(Path.Combine(directory.FullName, "SajamKnjiga.Core")))
+                {
+                    return Path.Combine(directory.FullName, "Data");
+                }
+
+                directory = directory.Parent;
+            }
+
+            return Path.Combine(AppContext.BaseDirectory, "Data");
         }
 
         public List<T> Load()

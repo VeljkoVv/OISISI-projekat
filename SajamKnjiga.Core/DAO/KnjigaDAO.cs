@@ -28,7 +28,7 @@ namespace SajamKnjiga.DAO
             return _knjige.Max(k => k.Id) + 1;
         }
 
-        private Knjiga? GetById(int id)
+        public Knjiga? GetById(int id)
         {
             return _knjige.Find(k => k.Id == id);
         }

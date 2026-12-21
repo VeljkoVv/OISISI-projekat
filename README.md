@@ -20,3 +20,8 @@
 - Kupovina: model, serijalizacija, DAO, konzolni meni (dodavanje, izmena, brisanje, prikaz)
 - Izdavac: model, serijalizacija, DAO, konzolni meni (dodavanje, izmena, brisanje, prikaz)
 - Povezivanje novih konzolnih menija sa glavnim menijem (`MainConsoleView`)
+- Menu Bar (File, Edit, Help sa ikonicama; New/Edit/Delete koriste iste akcije kao Toolbar)
+- Status Bar (naziv aplikacije, naziv otvorenog taba, datum i vreme)
+- Posetilac: kontroler (`PosetilacController`), Observer u `PosetilacDAO`, DTO, prikaz u tabeli, dodavanje, izmena, brisanje
+- Knjiga: dodavanje i izmena (validacija u `KnjigaDTO`, nove metode u `KnjigaController`)
+- Zajednička lista adresa u `AdresaDAO` (autori i posetioci ne prepisuju jedni drugima adrese)

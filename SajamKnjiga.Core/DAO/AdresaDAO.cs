@@ -10,10 +10,19 @@ namespace SajamKnjiga.DAO
         private readonly List<Adresa> _adrese;
         private readonly FileStorage<Adresa> _storage;
 
+        // Adrese koriste i AutorController i PosetilacController, pa svi AdresaDAO objekti
+        // dele istu listu u memoriji. Da svaki objekat ima svoju kopiju adrese.csv,
+        // dva kontrolera bi mogla da dodele isti ID ili da prepisu adresu koju je sacuvao drugi.
+        private static List<Adresa>? _zajednickeAdrese;
+
         public AdresaDAO()
         {
             _storage = new FileStorage<Adresa>("adrese.csv");
-            _adrese = _storage.Load();
+            if (_zajednickeAdrese == null)
+            {
+                _zajednickeAdrese = _storage.Load();
+            }
+            _adrese = _zajednickeAdrese;
         }
 
         private int GenerateId()
